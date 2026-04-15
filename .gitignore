@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Real people's resumes — keep out of version control
+data/sample_resumes/CV Thayana_2025 1.pdf
+data/sample_resumes/Esrat_Maria_CV.pdf
+data/sample_resumes/Esrat_Maria_Resume.pdf
+data/sample_resumes/EsratMaria1PageResume.pdf
+data/sample_resumes/March_EM_CV.pdf

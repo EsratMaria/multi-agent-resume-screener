@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Screener</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ─────────────────────────────────────────────────── */
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header h1 { font-size: 2rem; font-weight: 700; color: #1e1b4b; }
+    header p  { color: #6b7280; margin-top: .25rem; font-size: .95rem; }
+
+    /* ── Cards ───────────────────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Form ────────────────────────────────────────────────────── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+    label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: .4rem;
+    }
+
+    textarea {
+      width: 100%;
+      height: 220px;
+      padding: .75rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: .9rem;
+      resize: vertical;
+      transition: border-color .15s;
+      font-family: inherit;
+    }
+    textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.1); }
+
+    .file-drop {
+      border: 2px dashed #d1d5db;
+      border-radius: 8px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      position: relative;
+      text-align: center;
+      padding: 1rem;
+    }
+    .file-drop:hover, .file-drop.over { border-color: #6366f1; background: #f5f3ff; }
+    .file-drop input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .file-drop .icon { font-size: 2rem; margin-bottom: .5rem; }
+    .file-drop .hint { font-size: .8rem; color: #9ca3af; margin-top: .25rem; }
+    #file-list { font-size: .82rem; color: #4f46e5; margin-top: .4rem; font-weight: 500; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: .8rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn:hover:not(:disabled) { background: #4338ca; }
+    .btn:disabled { background: #a5b4fc; cursor: not-allowed; }
+
+    /* ── Loading ─────────────────────────────────────────────────── */
+    #loading {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: #6b7280;
+    }
+    .spinner {
+      width: 40px; height: 40px;
+      border: 4px solid #e5e7eb;
+      border-top-color: #4f46e5;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Error ───────────────────────────────────────────────────── */
+    #error-box {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      color: #b91c1c;
+      margin-bottom: 1.5rem;
+      font-size: .9rem;
+    }
+
+    /* ── Results header ──────────────────────────────────────────── */
+    #results { display: none; }
+    .results-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .results-header h2 { font-size: 1.25rem; color: #1e1b4b; }
+    .summary-text { font-size: .85rem; color: #6b7280; }
+
+    /* ── Candidate card ──────────────────────────────────────────── */
+    .candidate-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .rank-badge {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #ede9fe;
+      color: #4f46e5;
+      font-weight: 700;
+      font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .candidate-name { font-weight: 700; font-size: 1rem; color: #111827; }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-top: .3rem;
+    }
+    .score-bar {
+      flex: 1;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+      min-width: 80px;
+    }
+    .score-fill { height: 100%; border-radius: 99px; }
+    .score-text { font-size: .8rem; color: #6b7280; white-space: nowrap; }
+
+    .rec-badge {
+      margin-left: auto;
+      padding: .25rem .7rem;
+      border-radius: 99px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rec-strong-yes { background: #dcfce7; color: #166534; }
+    .rec-yes        { background: #fef3c7; color: #92400e; }
+    .rec-no         { background: #fee2e2; color: #991b1b; }
+
+    .card-body { padding: 1rem 1.25rem; }
+
+    .exp-row {
+      font-size: .82rem;
+      margin-bottom: .75rem;
+      color: #6b7280;
+    }
+    .exp-yes { color: #16a34a; font-weight: 600; }
+    .exp-no  { color: #dc2626; font-weight: 600; }
+
+    .skills-section { margin-bottom: .75rem; }
+    .skills-label {
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #9ca3af;
+      margin-bottom: .35rem;
+    }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .skill-tag {
+      padding: .2rem .55rem;
+      border-radius: 99px;
+      font-size: .78rem;
+      font-weight: 500;
+    }
+    .skill-matched { background: #dcfce7; color: #166534; }
+    .skill-missing { background: #fee2e2; color: #991b1b; }
+
+    .explanation {
+      font-size: .85rem;
+      color: #4b5563;
+      line-height: 1.6;
+      border-top: 1px solid #f3f4f6;
+      padding-top: .75rem;
+      margin-top: .5rem;
+    }
+
+    .top-pick-banner {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: .95rem;
+    }
+    .top-pick-banner strong { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Resume Screener</h1>
+    <p>Paste a job description, upload resumes, and get AI-powered rankings in seconds.</p>
+  </header>
+
+  <!-- ── Form ───────────────────────────────────────────────────── -->
+  <div class="card">
+    <form id="screenForm">
+      <div class="form-grid">
+
+        <div>
+          <label for="jd_text">Job Description</label>
+          <textarea
+            id="jd_text"
+            name="jd_text"
+            placeholder="Paste the full job description here…"
+            required
+          ></textarea>
+        </div>
+
+        <div>
+          <label>Resumes</label>
+          <div class="file-drop" id="fileDrop">
+            <input
+              type="file"
+              name="files"
+              id="fileInput"
+              multiple
+              accept=".pdf,.txt"
+            />
+            <div class="icon">📄</div>
+            <div>Click to browse or drag &amp; drop</div>
+            <div class="hint">PDF and TXT files · multiple allowed</div>
+            <div id="file-list"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn" type="submit" id="submitBtn">Screen Resumes</button>
+    </form>
+  </div>
+
+  <!-- ── Loading ────────────────────────────────────────────────── -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Evaluating candidates… this may take a minute.</p>
+  </div>
+
+  <!-- ── Error ──────────────────────────────────────────────────── -->
+  <div id="error-box"></div>
+
+  <!-- ── Results ────────────────────────────────────────────────── -->
+  <div id="results"></div>
+
+</div>
+
+<script>
+  // ── File input UX ──────────────────────────────────────────────
+  const fileInput = document.getElementById('fileInput');
+  const fileList  = document.getElementById('file-list');
+  const fileDrop  = document.getElementById('fileDrop');
+
+  fileInput.addEventListener('change', updateFileList);
+
+  fileDrop.addEventListener('dragover', e => { e.preventDefault(); fileDrop.classList.add('over'); });
+  fileDrop.addEventListener('dragleave', ()  => fileDrop.classList.remove('over'));
+  fileDrop.addEventListener('drop', e => {
+    e.preventDefault();
+    fileDrop.classList.remove('over');
+    fileInput.files = e.dataTransfer.files;
+    updateFileList();
+  });
+
+  function updateFileList() {
+    const files = Array.from(fileInput.files);
+    fileList.textContent = files.length
+      ? files.map(f => f.name).join(', ')
+      : '';
+  }
+
+  // ── Form submit ────────────────────────────────────────────────
+  document.getElementById('screenForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const jd = document.getElementById('jd_text').value.trim();
+    if (!jd) return alert('Please paste a job description.');
+    if (!fileInput.files.length) return alert('Please select at least one resume file.');
+
+    setLoading(true);
+    clearError();
+    clearResults();
+
+    const formData = new FormData();
+    formData.append('jd_text', jd);
+    for (const file of fileInput.files) formData.append('files', file);
+
+    try {
+      const res = await fetch('/rank', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showError(data.detail || `Server error ${res.status}`);
+      } else {
+        renderResults(data);
+      }
+    } catch (err) {
+      showError('Network error — is the server running?');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  // ── UI helpers ─────────────────────────────────────────────────
+  function setLoading(on) {
+    document.getElementById('loading').style.display = on ? 'block' : 'none';
+    document.getElementById('submitBtn').disabled = on;
+    document.getElementById('submitBtn').textContent = on ? 'Screening…' : 'Screen Resumes';
+  }
+
+  function clearError()   { const b = document.getElementById('error-box'); b.style.display='none'; b.textContent=''; }
+  function clearResults() { const r = document.getElementById('results');   r.style.display='none'; r.innerHTML=''; }
+
+  function showError(msg) {
+    const b = document.getElementById('error-box');
+    b.textContent = '⚠ ' + msg;
+    b.style.display = 'block';
+  }
+
+  // ── Result rendering ───────────────────────────────────────────
+  function scoreColor(score) {
+    if (score >= 75) return '#16a34a';
+    if (score >= 50) return '#d97706';
+    return '#dc2626';
+  }
+
+  function recClass(rec) {
+    if (rec === 'strong yes') return 'rec-strong-yes';
+    if (rec === 'yes')        return 'rec-yes';
+    return 'rec-no';
+  }
+
+  function skillTags(skills, cls) {
+    if (!skills || !skills.length) return '<span style="color:#9ca3af;font-size:.82rem">None</span>';
+    return skills.map(s => `<span class="skill-tag ${cls}">${esc(s)}</span>`).join('');
+  }
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function renderResults(data) {
+    const candidates = data.ranked_candidates || [];
+    const topPick    = data.top_pick || '—';
+    const summary    = data.summary  || '';
+
+    let html = `
+      <div class="top-pick-banner">
+        🏆 <strong>Top Pick:</strong> ${esc(topPick)}
+      </div>
+      <div class="results-header">
+        <h2>Ranked Candidates</h2>
+        <span class="summary-text">${esc(summary)}</span>
+      </div>
+    `;
+
+    candidates.forEach((c, i) => {
+      if (c.error) {
+        html += `
+          <div class="candidate-card">
+            <div class="card-header">
+              <div class="rank-badge">#${i+1}</div>
+              <div><div class="candidate-name">${esc(c.candidate_name || 'Unknown')}</div></div>
+              <div class="rec-badge rec-no" style="margin-left:auto">ERROR</div>
+            </div>
+            <div class="card-body"><p style="color:#b91c1c;font-size:.85rem">${esc(c.error)}</p></div>
+          </div>`;
+        return;
+      }
+
+      const color    = scoreColor(c.overall_score);
+      const expLabel = c.experience_match
+        ? '<span class="exp-yes">✓ meets requirement</span>'
+        : '<span class="exp-no">✗ does not meet requirement</span>';
+
+      html += `
+        <div class="candidate-card">
+          <div class="card-header">
+            <div class="rank-badge">#${i+1}</div>
+            <div style="flex:1;min-width:0">
+              <div class="candidate-name">${esc(c.candidate_name)}</div>
+              <div class="score-row">
+                <div class="score-bar">
+                  <div class="score-fill" style="width:${c.overall_score}%;background:${color}"></div>
+                </div>
+                <span class="score-text">${c.overall_score} / 100</span>
+              </div>
+            </div>
+            <div class="rec-badge ${recClass(c.recommendation)}">${c.recommendation.toUpperCase()}</div>
+          </div>
+          <div class="card-body">
+            <div class="exp-row">Experience: ${expLabel}</div>
+            <div class="skills-section">
+              <div class="skills-label">Matched skills</div>
+              <div class="skills-tags">${skillTags(c.matched_skills, 'skill-matched')}</div>
+            </div>
+            <div class="skills-section">
+              <div class="skills-label">Missing skills</div>
+              <div class="skills-tags">${skillTags(c.missing_skills, 'skill-missing')}</div>
+            </div>
+            <div class="explanation">${esc(c.explanation)}</div>
+          </div>
+        </div>`;
+    });
+
+    const resultsEl = document.getElementById('results');
+    resultsEl.innerHTML = html;
+    resultsEl.style.display = 'block';
+    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>

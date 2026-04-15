@@ -1,0 +1,46 @@
+Code:J000018795
+Entry Type:Professionals
+Location:Germany-wide & Hybrid Work
+Company:MHP - A Porsche Company
+Tasks
+Are you passionate about innovative technologies and generative AI? You don't just want to design architectures, but also make AI solutions productive, build scalable systems, and support customers in integrating modern AI? Then join our team and shape the future of AI-supported architectures, applications and workflows with us.
+The following tasks are waiting for you:
+Design scalable AI architectures: Development of high-performance architectures and integration of ML and GenAI models in customer environments (e.g. SAP, CRM, Microservices)
+Implementation of pipelines & workflows: development of scalable data and AI architectures, integration into existing pipelines, (further) development of XOps solutions
+Backend Services & System Integration: Develop high-performance services to integrate models into productive workflows and ensure smooth transitions between training, deployment, and application
+Deployment, Monitoring & Optimization: Implementation of prototypes and MVPs in cloud environments, performance optimization and ensuring scalability and security
+Identification of use cases: analysis of business processes, recognition of potentials for GenAI and derivation of technical solutions
+Project and stakeholder management: Moderation of workshops, close coordination with interdisciplinary teams, international project partners and customers
+Requirements
+To be prepared for your journey, you have the following qualifications in your luggage:
+Completed studies in computer science, software engineering, data science or a comparable field with at least 4 years of professional experience ideally in the consulting and (Gen) AI environment
+Passion for AI & Generative AI, scalable systems, cloud technologies and the development of high-performance AI infrastructures
+Expertise in Python, ML, LLMs, RAG, Cloud Environments (Azure, AWS, GCP), Docker, Kubernetes, REST APIs, CI/CD
+Knowledge of software architecture, cloud-native design, MLOps and AI Security
+Your way of working is characterized by personal responsibility, goal orientation, teamwork and hands-on mentality
+Interesting facts before departure:  
+Start: by appointment – always at the beginning of a month
+Working hours: full-time (40h) and/or part-time possible; 30 vacation days
+Employment: Permanent
+Area: Consulting
+Language: confident German & English
+Flexibility & willingness to travel
+Other: a valid work permit; if necessary, we can apply for a work permit as part of our recruiting process. The procedure takes time and has an impact on the start date
+Company profile
+As a technology and business partner, MHP digitizes the processes and products of its customers and accompanies them in their IT transformations along the entire value chain. As a digitalization pioneer in the Mobility and Manufacturing sectors, MHP transfers its expertise to a wide range of industries and is the premium partner for thought leaders on the way to a better tomorrow.
+MHP serves more than 300 customers worldwide: leading corporations and innovative medium-sized companies. MHP provides both operational and strategic advice and provides proven IT and technology expertise as well as industry-specific know-how. As a OneTeam, MHP operates internationally, with headquarters in Germany and subsidiaries in the USA, UK, Romania and China.
+For 25 years, MHP has been shaping the future together with its customers. More than 3,000 MHP:innen are united by the claim to excellence and sustainable success. This claim continues to drive MHP – today, tomorrow and in the future.
+MHP: DRIVEN BY EXCELLENCE.
+www.mhp.com
+Exclusive insights behind the scenes
+At MHP, you will continuously grow in your tasks in an innovative and supportive environment. This makes us the perfect sparring partner for your career. Both for professional input and professional networking. Among other things, we offer you:
+Appreciation. We support and appreciate colleagues as they are and celebrate our successes together.
+We are always happy about creativity and new impulses.
+Flexibility. Time and place – depending on the project at home, in the office, at the customer's.
+You have the opportunity to grow with us, in the tasks, your know-how and in the responsibility.
+Notes on the application
+Best to apply right away. Simply online via our JobLocator. There you can send us your application documents, such as CV, certificates and, if applicable, project lists, in just a few clicks. A cover letter is not required.
+By the way: If we receive your application, our recruiting team will check across departments whether there is a suitable position for you. Regardless of current job advertisements, we try to find the most suitable job for you at MHP.
+Contact
+Do you have any questions? Then check out our FAQs on our career page.
+For further concerns please contact our Recruiting Team at +49 (0)7141 7856 1600.

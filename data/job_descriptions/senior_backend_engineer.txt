@@ -1,0 +1,51 @@
+About TechCorp
+TechCorp is a fast-growing fintech company headquartered in Berlin, building
+next-generation payment infrastructure for European SMEs. Backed by Tier-1 VCs,
+we have grown from 10 to 150 employees in two years and are processing over
+€500M in annual transaction volume. Our engineering culture values autonomy,
+technical rigour, and a bias for shipping.
+
+The Role
+We are looking for a Senior Backend Engineer to join our Payments Platform team.
+You will own core services that process millions of transactions daily and play a
+key role in shaping the technical direction of the platform. This is a high-impact
+individual contributor role with a clear path to Staff Engineer.
+
+What you'll do
+- Design and build high-throughput, fault-tolerant microservices in Python
+- Own the full lifecycle of services from initial design through deployment and on-call
+- Collaborate with product managers and frontend engineers to deliver customer-facing features
+- Define and uphold engineering best practices through code reviews and architectural RFCs
+- Identify and resolve performance bottlenecks in critical payment flows
+- Mentor junior engineers and participate in technical hiring
+
+What we're looking for
+
+Required:
+- 5+ years of professional software engineering experience
+- Strong Python skills, including async frameworks (FastAPI, asyncio)
+- Proven experience designing and operating production microservices at scale
+- Solid understanding of relational databases, query optimisation, and schema design (PostgreSQL)
+- Experience with caching strategies and distributed data stores (Redis)
+- Comfortable working with containers and orchestration (Docker, Kubernetes)
+- Strong communication skills and ability to work across engineering, product, and design
+
+Nice to have:
+- Experience with event-driven architectures (Kafka, RabbitMQ)
+- Knowledge of PCI-DSS compliance or payment industry regulations
+- Prior experience in fintech, payments, or other regulated industries
+- Contributions to open-source projects
+
+The Team
+You will join a squad of 6 engineers working on payment processing, reconciliation,
+and fraud detection. The team reports to the VP of Engineering and operates with
+a high degree of autonomy. We follow Scrum with two-week sprints and deploy to
+production multiple times per week using a fully automated CI/CD pipeline.
+
+Benefits
+- Competitive base salary + meaningful equity package
+- 30 days paid time off per year
+- Remote-friendly (must be within CET ± 2 hours)
+- Annual learning and development budget of €2,000
+- Top-tier health insurance
+- Home office stipend of €1,000 on joining

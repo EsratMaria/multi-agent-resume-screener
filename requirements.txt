@@ -1,0 +1,9 @@
+anthropic
+fastapi
+uvicorn[standard]
+pdfplumber
+python-dotenv
+pydantic
+jinja2
+python-multipart
+rich

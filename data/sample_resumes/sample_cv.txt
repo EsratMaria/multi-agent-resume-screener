@@ -1,0 +1,51 @@
+Alex Morgan
+alex.morgan@email.com | +1 (555) 234-5678 | San Francisco, CA
+linkedin.com/in/alexmorgan | github.com/alexmorgan
+
+PROFESSIONAL SUMMARY
+Results-driven software engineer with 5+ years of experience building scalable web
+applications. Passionate about clean code, test-driven development, and mentoring junior
+engineers across distributed teams.
+
+PROFESSIONAL EXPERIENCE
+
+Senior Software Engineer — TechCorp Inc., San Francisco, CA
+Jan 2022 – Present
+- Led migration of monolithic backend to microservices, reducing deployment time by 60%.
+- Mentored a team of 4 junior engineers through code reviews and pair programming.
+- Designed REST APIs serving 2M+ daily active requests with 99.9% uptime.
+
+Software Engineer — StartupXYZ, San Francisco, CA
+Jun 2019 – Dec 2021
+- Built full-stack features using React and Django, contributing to 3x user growth.
+- Introduced a CI/CD pipeline via GitHub Actions, cutting release cycles from 2 weeks to 2 days.
+- Collaborated with product and design in Agile sprint cycles.
+
+EDUCATION
+
+B.S. Computer Science — University of California, Berkeley
+Graduated May 2019 | GPA: 3.8 / 4.0
+Relevant Coursework: Data Structures, Algorithms, Distributed Systems, Machine Learning
+
+SKILLS
+
+Languages: Python, JavaScript, TypeScript, Go, SQL
+Frameworks: React, Django, FastAPI, Node.js
+Tools: Docker, Kubernetes, Git, PostgreSQL, Redis, AWS
+Practices: REST APIs, GraphQL, CI/CD, Agile/Scrum
+
+PROJECTS
+
+Open Source — FastAPI Auth Library
+Implemented OAuth2 token-refresh flow, now used by 300+ GitHub projects.
+
+Personal — Budget Tracker App
+Full-stack app with React frontend and FastAPI backend deployed on AWS EC2.
+
+AWARDS & HONORS
+- Dean's List, UC Berkeley (2017, 2018, 2019)
+- 1st Place, Bay Area Hackathon 2021
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect – Associate (2023)
+- Google Professional Cloud Developer (2022)
