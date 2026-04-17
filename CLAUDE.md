@@ -22,6 +22,7 @@ stage. Results are served via a FastAPI web UI, a REST API, or printed to the te
 ## Status
 
 All 4 agents are complete and working. Web UI, CLI demo, and REST API are live.
+70 tests, all passing.
 
 | Module | Input | Output model | API call |
 |--------|-------|--------------|----------|
@@ -112,19 +113,11 @@ pytest
 pytest -s -v
 ```
 
-## Environment variables
+## Credentials
 
-All secrets live in `.env` (never committed). See `.env.example` for the template.
-
-| Variable | Purpose |
-|----------|---------|
-| `UNIFIED_ENDPOINT_BASE_URL_ANTHROPIC` | Corporate/org proxy base URL (preferred) |
-| `UNIFIED_ENDPOINT_KEY` | API key for the unified endpoint (preferred) |
-| `ANTHROPIC_API_KEY` | Direct Anthropic API key (fallback for local use) |
-
-`src/utils/client.py:get_client()` tries the unified endpoint first, falls back to
-`ANTHROPIC_API_KEY`. All agents call `get_client()` — never instantiate
-`anthropic.Anthropic` directly in agent code.
+All secrets live in `.env` (never committed). Copy `.env.example` to `.env` and fill
+in your API credentials. `src/utils/client.py:get_client()` reads the values
+automatically — never instantiate `anthropic.Anthropic` directly in agent code.
 
 ## Conventions
 
@@ -139,13 +132,42 @@ All secrets live in `.env` (never committed). See `.env.example` for the templat
 - Retry policy: every API-calling agent retries once (`_MAX_ATTEMPTS = 2`) before
   setting the error field.
 
+### EvaluationResult schema
+
+The evaluator returns a rich, nuanced assessment — not just a single score:
+
+```
+candidate_name        str
+skills_score          int  0–40   ← Claude fills (skills match)
+experience_score      int  0–30   ← Claude fills (experience depth)
+seniority_score       int  0–20   ← Claude fills (seniority alignment)
+domain_score          int  0–10   ← Claude fills (domain knowledge)
+overall_score         int  0–100  ← computed_field (sum of four components)
+matched_skills        list[str]   ← clear evidence in resume
+partial_matches       list[str]   ← adjacent/transferable evidence
+missing_skills        list[str]   ← no relevant evidence at all
+notable_strengths     list[str]   ← standout qualities beyond requirements
+flags                 list[EvaluationFlag]  ← {type, detail} observations
+years_of_experience   int
+seniority_level       "junior" | "mid" | "senior" | "staff"
+experience_match      bool        ← years >= JD minimum
+recommendation        "strong yes" | "yes" | "no"
+explanation           str
+error                 Optional[str]
+```
+
+`overall_score` is a Pydantic `computed_field` — it is never passed to Claude and is
+always the exact sum of the four sub-scores. Skill classification uses three buckets:
+mark as `matched` only with clear direct evidence, `partial` for adjacent/transferable
+skills, and `missing` only when there is truly no relevant evidence.
+
 ### Structured outputs
 
 - **`jd_parser`** uses a plain JSON system prompt — Claude returns a JSON object,
   the agent strips any markdown fences and calls `json.loads()`.
 - **`evaluator`** uses **Anthropic tool use** (`tools` + `tool_choice`) with a full
-  JSON Schema. This enforces types and the `recommendation` enum at the API level,
-  not just in Pydantic. Always use tool use when you need enums or numeric constraints.
+  JSON Schema. This enforces types and enum values at the API level, not just in
+  Pydantic. Always use tool use when you need enums or numeric constraints.
 
 ### PDF extraction — two-column layout handling
 

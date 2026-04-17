@@ -17,7 +17,7 @@ pip install -r requirements.txt
 
 # 3. Configure your API key
 cp .env.example .env
-# Edit .env and fill in your credentials (see Environment variables below)
+# Edit .env and fill in your credentials
 
 # 4. Start the web interface
 uvicorn src.api:app --reload --port 8000
@@ -32,19 +32,6 @@ python main.py
 # 7. Run the test suite (no real API calls — everything is mocked)
 pytest
 ```
-
-## Environment variables
-
-Copy `.env.example` to `.env` and fill in the values. Three variables are supported:
-
-| Variable | Purpose |
-|----------|---------|
-| `UNIFIED_ENDPOINT_BASE_URL_ANTHROPIC` | Corporate/org proxy base URL (preferred) |
-| `UNIFIED_ENDPOINT_KEY` | API key for the unified endpoint (preferred) |
-| `ANTHROPIC_API_KEY` | Direct Anthropic API key (fallback for local use) |
-
-The client factory (`src/utils/client.py`) tries the unified endpoint first and falls
-back to `ANTHROPIC_API_KEY` automatically. Never hardcode keys.
 
 ## Architecture
 
@@ -63,9 +50,9 @@ Resume files (PDF / txt)
           ▼
 ┌─────────────────────┐
 │  evaluator.py       │  Scores the candidate against the JD using Claude
-│  → EvaluationResult │  (claude-sonnet-4-6) via Anthropic tool use.
-└─────────┬───────────┘  Returns score 0–100, matched/missing skills, recommendation.
-          │
+│  → EvaluationResult │  (claude-sonnet-4-6) via Anthropic tool use. Returns
+└─────────┬───────────┘  four sub-scores, skill classification, seniority,
+          │              flags, strengths, and a recommendation.
           ▼
 ┌─────────────────────┐
 │  ranker.py          │  Sorts EvaluationResults by overall_score descending.
@@ -110,19 +97,32 @@ clear message rather than failing silently later.
 **Why structured JSON / tool use for LLM outputs?**
 The JD parser uses a JSON system prompt so Claude returns a machine-readable object
 directly. The evaluator goes further and uses Anthropic's *tool use* API with a full
-JSON Schema — this enforces types and the `recommendation` enum (`"strong yes"`,
-`"yes"`, `"no"`) at the API level, not just client-side. Using tool use eliminates an
-entire class of output-parsing bugs: if Claude returns the wrong type or an invalid
-enum value, the API rejects it before the response even reaches our code.
+JSON Schema — this enforces types and enum values at the API level, not just
+client-side. Using tool use eliminates an entire class of output-parsing bugs: if Claude
+returns the wrong type or an invalid enum value, the API rejects it before the response
+even reaches our code.
+
+**Why four sub-scores instead of a single overall score?**
+A single 0–100 number loses information — two candidates can score 65 for completely
+different reasons. The evaluator breaks the score into four weighted components:
+skills match (0–40), experience depth (0–30), seniority alignment (0–20), and domain
+knowledge (0–10). The overall score is a Pydantic `computed_field` — the sum of the
+four components — so it is always consistent and never passed to Claude separately.
+This also lets the web UI show where a candidate is strong vs. weak at a glance.
+
+**Why partial matches alongside matched and missing skills?**
+Binary matched/missing classification penalises candidates unfairly for transferable
+skills. A React developer applying to a Vue.js role has relevant frontend experience —
+marking Vue as "missing" overstates the gap. The `partial_matches` field captures
+adjacent evidence so recruiters see the full picture rather than an artificially low
+score.
 
 **What happens when the LLM fails?**
 Every API-calling agent retries once (`_MAX_ATTEMPTS = 2`). If both attempts fail, the
 error is captured in the model's `error: Optional[str]` field rather than raised as an
 exception. This means a single bad API response or network hiccup never crashes the
 whole pipeline — the candidate is flagged as failed, the rest continue, and the ranker
-places failed entries at the bottom of the report. The only place the pipeline exits
-hard (`sys.exit`) is on unrecoverable startup failures: missing data directory, missing
-API key, or a completely unparseable job description.
+places failed entries at the bottom of the report.
 
 **How does the ingestion agent handle two-column PDFs?**
 Standard `pdfplumber` extraction reads left-to-right across the full page width, which
@@ -131,5 +131,4 @@ building a histogram of where words start horizontally — if any slice of the p
 zero words starting there while meaningful content sits on both sides, that's the
 column gutter. The page is then cropped into two halves at that point, each extracted
 independently, and joined with the denser (main-content) column first. Single-column
-CVs produce no empty slice so they fall straight through to the standard path, completely
-unaffected.
+CVs produce no empty slice so they fall straight through to the standard path.

@@ -126,23 +126,27 @@ def main() -> None:
     table.add_column("Candidate",      style="bold",     min_width=18)
     table.add_column("Score",          justify="center", width=9)
     table.add_column("Recommendation", justify="center", width=15)
-    table.add_column("Experience",     justify="center", width=12)
+    table.add_column("Seniority",      justify="center", width=10)
+    table.add_column("Yrs exp",        justify="center", width=8)
     table.add_column("Matched",        justify="center", width=9)
+    table.add_column("Partial",        justify="center", width=8)
     table.add_column("Missing",        justify="center", width=9)
 
     for i, c in enumerate(report.ranked_candidates, 1):
         if c.error:
-            table.add_row(str(i), c.candidate_name or "—", "—", "[red]ERROR[/red]", "—", "—", "—")
+            table.add_row(str(i), c.candidate_name or "—", "—", "[red]ERROR[/red]",
+                          "—", "—", "—", "—", "—")
             continue
         style = _REC_STYLE.get(c.recommendation, "white")
-        exp   = "[green]✓[/green]" if c.experience_match else "[red]✗[/red]"
         table.add_row(
             str(i),
             c.candidate_name,
             f"[bold]{c.overall_score}[/bold]/100",
             f"[{style}]{c.recommendation.upper()}[/{style}]",
-            exp,
+            c.seniority_level,
+            str(c.years_of_experience),
             str(len(c.matched_skills)),
+            str(len(c.partial_matches)),
             str(len(c.missing_skills)),
         )
 
@@ -157,22 +161,47 @@ def main() -> None:
         style  = _REC_STYLE.get(c.recommendation, "white")
         border = _REC_BORDER.get(c.recommendation, "white")
 
-        matched_line = "  ".join(f"[green]✓[/green] {s}" for s in c.matched_skills) \
-                       or "[dim]none[/dim]"
-        missing_line = "  ".join(f"[red]✗[/red] {s}" for s in c.missing_skills) \
-                       or "[dim]none[/dim]"
         exp_line = "[green]✓ meets requirement[/green]" \
                    if c.experience_match else "[red]✗ does not meet requirement[/red]"
 
-        body = (
-            f"[bold]Experience:[/bold]    {exp_line}\n\n"
-            f"[bold]Matched skills:[/bold]\n{matched_line}\n\n"
-            f"[bold]Missing skills:[/bold]\n{missing_line}\n\n"
-            f"[italic dim]{c.explanation}[/italic dim]"
+        matched_line = "  ".join(f"[green]✓[/green] {s}" for s in c.matched_skills) \
+                       or "[dim]none[/dim]"
+        partial_line = "  ".join(f"[yellow]~[/yellow] {s}" for s in c.partial_matches) \
+                       or "[dim]none[/dim]"
+        missing_line = "  ".join(f"[red]✗[/red] {s}" for s in c.missing_skills) \
+                       or "[dim]none[/dim]"
+
+        sub_scores = (
+            f"Skills [bold]{c.skills_score}[/bold]/40  "
+            f"Experience [bold]{c.experience_score}[/bold]/30  "
+            f"Seniority [bold]{c.seniority_score}[/bold]/20  "
+            f"Domain [bold]{c.domain_score}[/bold]/10"
         )
 
+        body_parts = [
+            f"[bold]Sub-scores:[/bold]    {sub_scores}",
+            f"[bold]Experience:[/bold]    {exp_line}  ({c.years_of_experience} yrs · {c.seniority_level})",
+            "",
+            f"[bold]Matched skills:[/bold]\n{matched_line}",
+            f"[bold]Partial matches:[/bold]\n{partial_line}",
+            f"[bold]Missing skills:[/bold]\n{missing_line}",
+        ]
+
+        if c.notable_strengths:
+            strengths_line = "  ".join(f"[cyan]★[/cyan] {s}" for s in c.notable_strengths)
+            body_parts += ["", f"[bold]Notable strengths:[/bold]\n{strengths_line}"]
+
+        if c.flags:
+            flags_line = "  ".join(
+                f"[yellow bold][{f.type.upper()}][/yellow bold] {f.detail}"
+                for f in c.flags
+            )
+            body_parts += ["", f"[bold]Flags:[/bold]\n{flags_line}"]
+
+        body_parts += ["", f"[italic dim]{c.explanation}[/italic dim]"]
+
         console.print(Panel(
-            body,
+            "\n".join(body_parts),
             title=f"[bold]#{i} {c.candidate_name}[/bold]  "
                   f"[{style}]{c.overall_score}/100 · {c.recommendation.upper()}[/{style}]",
             border_style=border,

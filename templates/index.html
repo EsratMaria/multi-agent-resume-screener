@@ -9,121 +9,148 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f0f2f5;
-      color: #1f2937;
+      background: #f1f5f9;
+      color: #1e293b;
       min-height: 100vh;
     }
 
-    /* ── Layout ─────────────────────────────────────────────────── */
-    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    /* ── Layout ──────────────────────────────────────────────────── */
+    .container { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
+    header { text-align: center; margin-bottom: 2.5rem; }
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    header h1 { font-size: 2rem; font-weight: 700; color: #1e1b4b; }
-    header p  { color: #6b7280; margin-top: .25rem; font-size: .95rem; }
+    header p { color: #64748b; margin-top: .4rem; font-size: .95rem; }
 
-    /* ── Cards ───────────────────────────────────────────────────── */
+    /* ── Form card ───────────────────────────────────────────────── */
     .card {
       background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.08);
-      padding: 1.75rem;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.05);
+      padding: 2rem;
       margin-bottom: 1.5rem;
+      border: 1px solid #e2e8f0;
     }
 
-    /* ── Form ────────────────────────────────────────────────────── */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
 
     label {
       display: block;
-      font-size: .85rem;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: .4rem;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #64748b;
+      margin-bottom: .45rem;
     }
 
     textarea {
       width: 100%;
       height: 220px;
-      padding: .75rem;
-      border: 1.5px solid #d1d5db;
-      border-radius: 8px;
+      padding: .85rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
       font-size: .9rem;
       resize: vertical;
-      transition: border-color .15s;
+      transition: border-color .15s, box-shadow .15s, background .15s;
       font-family: inherit;
+      color: #1e293b;
+      background: #f8fafc;
+      line-height: 1.6;
     }
-    textarea:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.1); }
+    textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+    }
 
     .file-drop {
-      border: 2px dashed #d1d5db;
-      border-radius: 8px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
       height: 220px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color .15s, background .15s;
+      transition: border-color .15s, background .15s, color .15s;
       position: relative;
       text-align: center;
-      padding: 1rem;
+      padding: 1.25rem;
+      background: #f8fafc;
+      color: #94a3b8;
+      font-size: .9rem;
     }
-    .file-drop:hover, .file-drop.over { border-color: #6366f1; background: #f5f3ff; }
+    .file-drop:hover, .file-drop.over {
+      border-color: #6366f1;
+      background: #eef2ff;
+      color: #4f46e5;
+    }
     .file-drop input[type="file"] {
       position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
     }
-    .file-drop .icon { font-size: 2rem; margin-bottom: .5rem; }
-    .file-drop .hint { font-size: .8rem; color: #9ca3af; margin-top: .25rem; }
-    #file-list { font-size: .82rem; color: #4f46e5; margin-top: .4rem; font-weight: 500; }
+    .file-drop .icon { font-size: 2.25rem; margin-bottom: .55rem; }
+    .file-drop .hint { font-size: .78rem; color: #94a3b8; margin-top: .3rem; }
+    #file-list { font-size: .8rem; color: #4f46e5; margin-top: .5rem; font-weight: 600; max-width: 200px; word-break: break-all; }
 
     .btn {
       display: block;
       width: 100%;
-      margin-top: 1.25rem;
-      padding: .8rem;
-      background: #4f46e5;
+      margin-top: 1.5rem;
+      padding: .85rem;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: #fff;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background .15s;
+      letter-spacing: .01em;
+      transition: opacity .15s, transform .1s, box-shadow .15s;
+      box-shadow: 0 4px 14px rgba(79,70,229,.35);
     }
-    .btn:hover:not(:disabled) { background: #4338ca; }
-    .btn:disabled { background: #a5b4fc; cursor: not-allowed; }
+    .btn:hover:not(:disabled) {
+      opacity: .92;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79,70,229,.4);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 
     /* ── Loading ─────────────────────────────────────────────────── */
     #loading {
       display: none;
       text-align: center;
-      padding: 2rem;
-      color: #6b7280;
+      padding: 3rem 2rem;
+      color: #64748b;
     }
     .spinner {
-      width: 40px; height: 40px;
-      border: 4px solid #e5e7eb;
-      border-top-color: #4f46e5;
+      width: 44px; height: 44px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #6366f1;
       border-radius: 50%;
-      animation: spin .8s linear infinite;
-      margin: 0 auto 1rem;
+      animation: spin .75s linear infinite;
+      margin: 0 auto 1.1rem;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+    #loading p { font-size: .95rem; }
 
     /* ── Error ───────────────────────────────────────────────────── */
     #error-box {
       display: none;
       background: #fef2f2;
-      border: 1px solid #fca5a5;
-      border-radius: 8px;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #ef4444;
+      border-radius: 10px;
       padding: 1rem 1.25rem;
       color: #b91c1c;
       margin-bottom: 1.5rem;
@@ -136,119 +163,221 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+      gap: .5rem;
     }
-    .results-header h2 { font-size: 1.25rem; color: #1e1b4b; }
-    .summary-text { font-size: .85rem; color: #6b7280; }
+    .results-header h2 { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+    .summary-text { font-size: .83rem; color: #64748b; }
+
+    /* ── Top-pick banner ─────────────────────────────────────────── */
+    .top-pick-banner {
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 60%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 1.25rem;
+      font-size: .95rem;
+      box-shadow: 0 6px 20px rgba(79,70,229,.3);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .top-pick-banner .trophy { font-size: 1.5rem; flex-shrink: 0; }
+    .top-pick-banner .label { font-size: .75rem; font-weight: 700; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+    .top-pick-banner .name  { font-size: 1.1rem; font-weight: 800; }
 
     /* ── Candidate card ──────────────────────────────────────────── */
     .candidate-card {
       background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
       margin-bottom: 1rem;
       overflow: hidden;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #cbd5e1;
+      transition: box-shadow .2s, transform .15s;
     }
+    .candidate-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+      transform: translateY(-1px);
+    }
+    .candidate-card.rec-strong-yes { border-left-color: #10b981; }
+    .candidate-card.rec-yes        { border-left-color: #f59e0b; }
+    .candidate-card.rec-no         { border-left-color: #ef4444; }
 
     .card-header {
       display: flex;
       align-items: center;
       gap: 1rem;
       padding: 1.1rem 1.25rem;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .rank-badge {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: #ede9fe;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
       color: #4f46e5;
-      font-weight: 700;
-      font-size: .9rem;
+      font-weight: 800;
+      font-size: .82rem;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
+      border: 1px solid #c7d2fe;
     }
 
-    .candidate-name { font-weight: 700; font-size: 1rem; color: #111827; }
+    .candidate-name { font-weight: 700; font-size: 1.05rem; color: #0f172a; }
 
     .score-row {
       display: flex;
       align-items: center;
-      gap: .6rem;
-      margin-top: .3rem;
+      gap: .65rem;
+      margin-top: .35rem;
     }
     .score-bar {
       flex: 1;
-      height: 6px;
-      background: #e5e7eb;
+      height: 8px;
+      background: #f1f5f9;
       border-radius: 99px;
       overflow: hidden;
       min-width: 80px;
     }
     .score-fill { height: 100%; border-radius: 99px; }
-    .score-text { font-size: .8rem; color: #6b7280; white-space: nowrap; }
+    .score-text { font-size: .8rem; font-weight: 700; color: #64748b; white-space: nowrap; }
 
     .rec-badge {
       margin-left: auto;
-      padding: .25rem .7rem;
+      padding: .3rem .85rem;
       border-radius: 99px;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .03em;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .07em;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .rec-strong-yes { background: #dcfce7; color: #166534; }
-    .rec-yes        { background: #fef3c7; color: #92400e; }
+    .rec-strong-yes { background: #d1fae5; color: #065f46; }
+    .rec-yes        { background: #fef3c7; color: #78350f; }
     .rec-no         { background: #fee2e2; color: #991b1b; }
 
-    .card-body { padding: 1rem 1.25rem; }
+    /* ── Card body ───────────────────────────────────────────────── */
+    .card-body { padding: 1.1rem 1.25rem 1.25rem; }
 
-    .exp-row {
-      font-size: .82rem;
-      margin-bottom: .75rem;
-      color: #6b7280;
+    /* ── Sub-score grid ──────────────────────────────────────────── */
+    .sub-scores {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .75rem;
+      margin-bottom: 1rem;
+      padding: .9rem 1rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
     }
-    .exp-yes { color: #16a34a; font-weight: 600; }
-    .exp-no  { color: #dc2626; font-weight: 600; }
+    @media (max-width: 560px) { .sub-scores { grid-template-columns: repeat(2, 1fr); } }
 
-    .skills-section { margin-bottom: .75rem; }
-    .skills-label {
-      font-size: .75rem;
-      font-weight: 600;
+    .sub-score-label {
+      font-size: .68rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .05em;
-      color: #9ca3af;
-      margin-bottom: .35rem;
+      letter-spacing: .06em;
+      color: #94a3b8;
+      margin-bottom: .3rem;
+    }
+    .sub-score-val {
+      font-size: .82rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: .3rem;
+    }
+    .sub-score-track {
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .sub-score-fill { height: 100%; border-radius: 99px; }
+
+    /* ── Experience row ──────────────────────────────────────────── */
+    .exp-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .4rem;
+      font-size: .82rem;
+      color: #64748b;
+      margin-bottom: .85rem;
+    }
+    .exp-yes { color: #059669; font-weight: 700; }
+    .exp-no  { color: #dc2626; font-weight: 700; }
+    .sep { color: #cbd5e1; }
+    .seniority-chip {
+      display: inline-block;
+      padding: .12rem .55rem;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 99px;
+      font-size: .74rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* ── Skills ──────────────────────────────────────────────────── */
+    .skills-section { margin-bottom: .8rem; }
+    .skills-label {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #94a3b8;
+      margin-bottom: .4rem;
     }
     .skills-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
     .skill-tag {
-      padding: .2rem .55rem;
+      padding: .22rem .65rem;
       border-radius: 99px;
       font-size: .78rem;
-      font-weight: 500;
+      font-weight: 600;
     }
-    .skill-matched { background: #dcfce7; color: #166534; }
-    .skill-missing { background: #fee2e2; color: #991b1b; }
+    .skill-matched  { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .skill-partial  { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+    .skill-missing  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .skill-strength { background: #ede9fe; color: #4c1d95; border: 1px solid #ddd6fe; }
 
-    .explanation {
-      font-size: .85rem;
-      color: #4b5563;
-      line-height: 1.6;
-      border-top: 1px solid #f3f4f6;
-      padding-top: .75rem;
-      margin-top: .5rem;
+    /* ── Flags ───────────────────────────────────────────────────── */
+    .flags-section { margin-bottom: .85rem; }
+    .flag-item {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .22rem .65rem .22rem .35rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: .78rem;
+      color: #78350f;
+      margin-right: .35rem;
+      margin-bottom: .3rem;
     }
-
-    .top-pick-banner {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    .flag-type {
+      font-size: .65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      background: #f59e0b;
       color: #fff;
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.25rem;
-      font-size: .95rem;
+      padding: .1rem .4rem;
+      border-radius: 4px;
     }
-    .top-pick-banner strong { font-size: 1.1rem; }
+
+    /* ── Explanation ─────────────────────────────────────────────── */
+    .explanation {
+      font-size: .86rem;
+      color: #475569;
+      line-height: 1.7;
+      border-top: 1px solid #f1f5f9;
+      padding-top: .85rem;
+      margin-top: .6rem;
+    }
   </style>
 </head>
 <body>
@@ -286,7 +415,7 @@
             />
             <div class="icon">📄</div>
             <div>Click to browse or drag &amp; drop</div>
-            <div class="hint">PDF and TXT files · multiple allowed</div>
+            <div class="hint">PDF and TXT · multiple files allowed</div>
             <div id="file-list"></div>
           </div>
         </div>
@@ -300,7 +429,7 @@
   <!-- ── Loading ────────────────────────────────────────────────── -->
   <div id="loading">
     <div class="spinner"></div>
-    <p>Evaluating candidates… this may take a minute.</p>
+    <p>Evaluating candidates — this may take a minute.</p>
   </div>
 
   <!-- ── Error ──────────────────────────────────────────────────── -->
@@ -319,7 +448,7 @@
 
   fileInput.addEventListener('change', updateFileList);
 
-  fileDrop.addEventListener('dragover', e => { e.preventDefault(); fileDrop.classList.add('over'); });
+  fileDrop.addEventListener('dragover',  e => { e.preventDefault(); fileDrop.classList.add('over'); });
   fileDrop.addEventListener('dragleave', ()  => fileDrop.classList.remove('over'));
   fileDrop.addEventListener('drop', e => {
     e.preventDefault();
@@ -330,9 +459,7 @@
 
   function updateFileList() {
     const files = Array.from(fileInput.files);
-    fileList.textContent = files.length
-      ? files.map(f => f.name).join(', ')
-      : '';
+    fileList.textContent = files.length ? files.map(f => f.name).join(', ') : '';
   }
 
   // ── Form submit ────────────────────────────────────────────────
@@ -352,16 +479,15 @@
     for (const file of fileInput.files) formData.append('files', file);
 
     try {
-      const res = await fetch('/rank', { method: 'POST', body: formData });
+      const res  = await fetch('/rank', { method: 'POST', body: formData });
       const data = await res.json();
-
       if (!res.ok) {
         showError(data.detail || `Server error ${res.status}`);
       } else {
         renderResults(data);
       }
     } catch (err) {
-      showError('Network error — is the server running?');
+      showError('Network error — is the server running? (' + err.message + ')');
     } finally {
       setLoading(false);
     }
@@ -373,38 +499,48 @@
     document.getElementById('submitBtn').disabled = on;
     document.getElementById('submitBtn').textContent = on ? 'Screening…' : 'Screen Resumes';
   }
-
   function clearError()   { const b = document.getElementById('error-box'); b.style.display='none'; b.textContent=''; }
   function clearResults() { const r = document.getElementById('results');   r.style.display='none'; r.innerHTML=''; }
+  function showError(msg) { const b = document.getElementById('error-box'); b.textContent='⚠ '+msg; b.style.display='block'; }
 
-  function showError(msg) {
-    const b = document.getElementById('error-box');
-    b.textContent = '⚠ ' + msg;
-    b.style.display = 'block';
+  // ── Helpers ────────────────────────────────────────────────────
+  function scoreColor(s) {
+    if (s >= 75) return '#10b981';
+    if (s >= 50) return '#f59e0b';
+    return '#ef4444';
   }
-
-  // ── Result rendering ───────────────────────────────────────────
-  function scoreColor(score) {
-    if (score >= 75) return '#16a34a';
-    if (score >= 50) return '#d97706';
-    return '#dc2626';
-  }
-
   function recClass(rec) {
     if (rec === 'strong yes') return 'rec-strong-yes';
     if (rec === 'yes')        return 'rec-yes';
     return 'rec-no';
   }
-
+  function recCardClass(rec) {
+    if (rec === 'strong yes') return 'rec-strong-yes';
+    if (rec === 'yes')        return 'rec-yes';
+    return 'rec-no';
+  }
   function skillTags(skills, cls) {
-    if (!skills || !skills.length) return '<span style="color:#9ca3af;font-size:.82rem">None</span>';
+    if (!skills || !skills.length) return '<span style="color:#94a3b8;font-size:.8rem">None</span>';
     return skills.map(s => `<span class="skill-tag ${cls}">${esc(s)}</span>`).join('');
   }
-
   function esc(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function pct(val, max) { return Math.min(100, Math.round(val / max * 100)); }
+
+  // ── Sub-score bar ──────────────────────────────────────────────
+  function subScoreBar(label, val, max, color) {
+    return `
+      <div>
+        <div class="sub-score-label">${label}</div>
+        <div class="sub-score-val">${val}<span style="font-weight:400;color:#94a3b8;font-size:.72rem">/${max}</span></div>
+        <div class="sub-score-track">
+          <div class="sub-score-fill" style="width:${pct(val,max)}%;background:${color}"></div>
+        </div>
+      </div>`;
   }
 
+  // ── Result rendering ───────────────────────────────────────────
   function renderResults(data) {
     const candidates = data.ranked_candidates || [];
     const topPick    = data.top_pick || '—';
@@ -412,18 +548,21 @@
 
     let html = `
       <div class="top-pick-banner">
-        🏆 <strong>Top Pick:</strong> ${esc(topPick)}
+        <span class="trophy">🏆</span>
+        <div>
+          <div class="label">Top Pick</div>
+          <div class="name">${esc(topPick)}</div>
+        </div>
       </div>
       <div class="results-header">
         <h2>Ranked Candidates</h2>
         <span class="summary-text">${esc(summary)}</span>
-      </div>
-    `;
+      </div>`;
 
     candidates.forEach((c, i) => {
       if (c.error) {
         html += `
-          <div class="candidate-card">
+          <div class="candidate-card rec-no">
             <div class="card-header">
               <div class="rank-badge">#${i+1}</div>
               <div><div class="candidate-name">${esc(c.candidate_name || 'Unknown')}</div></div>
@@ -434,13 +573,48 @@
         return;
       }
 
-      const color    = scoreColor(c.overall_score);
-      const expLabel = c.experience_match
-        ? '<span class="exp-yes">✓ meets requirement</span>'
-        : '<span class="exp-no">✗ does not meet requirement</span>';
+      const color = scoreColor(c.overall_score);
+
+      // Sub-score bars
+      const subScores = `
+        <div class="sub-scores">
+          ${subScoreBar('Skills',     c.skills_score,     40, '#6366f1')}
+          ${subScoreBar('Experience', c.experience_score, 30, '#10b981')}
+          ${subScoreBar('Seniority',  c.seniority_score,  20, '#8b5cf6')}
+          ${subScoreBar('Domain',     c.domain_score,     10, '#f59e0b')}
+        </div>`;
+
+      // Flags
+      let flagsHtml = '';
+      if (c.flags && c.flags.length) {
+        const items = c.flags.map(f =>
+          `<span class="flag-item"><span class="flag-type">${esc(f.type)}</span>${esc(f.detail)}</span>`
+        ).join('');
+        flagsHtml = `<div class="flags-section"><div class="skills-label">Flags</div>${items}</div>`;
+      }
+
+      // Notable strengths
+      let strengthsHtml = '';
+      if (c.notable_strengths && c.notable_strengths.length) {
+        strengthsHtml = `
+          <div class="skills-section">
+            <div class="skills-label">Notable strengths</div>
+            <div class="skills-tags">${skillTags(c.notable_strengths, 'skill-strength')}</div>
+          </div>`;
+      }
+
+      // Partial matches
+      let partialHtml = '';
+      if (c.partial_matches && c.partial_matches.length) {
+        partialHtml = `
+          <div class="skills-section">
+            <div class="skills-label">Partial matches</div>
+            <div class="skills-tags">${skillTags(c.partial_matches, 'skill-partial')}</div>
+          </div>`;
+      }
 
       html += `
-        <div class="candidate-card">
+        <div class="candidate-card ${recCardClass(c.recommendation)}">
           <div class="card-header">
             <div class="rank-badge">#${i+1}</div>
             <div style="flex:1;min-width:0">
@@ -449,30 +623,42 @@
                 <div class="score-bar">
                   <div class="score-fill" style="width:${c.overall_score}%;background:${color}"></div>
                 </div>
-                <span class="score-text">${c.overall_score} / 100</span>
+                <span class="score-text" style="color:${color}">${c.overall_score}/100</span>
               </div>
             </div>
             <div class="rec-badge ${recClass(c.recommendation)}">${c.recommendation.toUpperCase()}</div>
           </div>
           <div class="card-body">
-            <div class="exp-row">Experience: ${expLabel}</div>
+            ${subScores}
+            <div class="exp-row">
+              ${c.experience_match
+                ? '<span class="exp-yes">✓ experience met</span>'
+                : '<span class="exp-no">✗ experience gap</span>'}
+              <span class="sep">·</span>
+              ${c.years_of_experience} yrs
+              <span class="sep">·</span>
+              <span class="seniority-chip">${esc(c.seniority_level)}</span>
+            </div>
+            ${flagsHtml}
             <div class="skills-section">
               <div class="skills-label">Matched skills</div>
               <div class="skills-tags">${skillTags(c.matched_skills, 'skill-matched')}</div>
             </div>
+            ${partialHtml}
             <div class="skills-section">
               <div class="skills-label">Missing skills</div>
               <div class="skills-tags">${skillTags(c.missing_skills, 'skill-missing')}</div>
             </div>
+            ${strengthsHtml}
             <div class="explanation">${esc(c.explanation)}</div>
           </div>
         </div>`;
     });
 
-    const resultsEl = document.getElementById('results');
-    resultsEl.innerHTML = html;
-    resultsEl.style.display = 'block';
-    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const el = document.getElementById('results');
+    el.innerHTML = html;
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 </script>
 </body>

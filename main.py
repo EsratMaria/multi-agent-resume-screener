@@ -93,14 +93,37 @@ def print_report(report: RankedReport, jd: ParsedJobDescription) -> None:
         print(f"{rank_label:<55}{score_label:>25}")
         print()
 
-        # ── Recommendation + experience ──────────────────────────────────
+        # ── Sub-scores ───────────────────────────────────────────────────
+        print(
+            f"     Skills: {candidate.skills_score}/40"
+            f"  Experience: {candidate.experience_score}/30"
+            f"  Seniority: {candidate.seniority_score}/20"
+            f"  Domain: {candidate.domain_score}/10"
+        )
+        print()
+
+        # ── Recommendation + experience + seniority ──────────────────────
         rec = candidate.recommendation.upper()
         exp = "YES" if candidate.experience_match else "NO"
+        yrs = candidate.years_of_experience
+        lvl = candidate.seniority_level.capitalize()
         print(f"     {'Recommendation':<18}: {rec:<20}  Experience : {exp}")
+        print(f"     {'Seniority':<18}: {lvl:<20}  Years exp  : {yrs}")
 
         # ── Skills ───────────────────────────────────────────────────────
         print(_skills_line("Matched skills", candidate.matched_skills))
+        if candidate.partial_matches:
+            print(_skills_line("Partial matches", candidate.partial_matches))
         print(_skills_line("Missing skills", candidate.missing_skills))
+
+        # ── Notable strengths ─────────────────────────────────────────────
+        if candidate.notable_strengths:
+            print(_skills_line("Strengths", candidate.notable_strengths))
+
+        # ── Flags ────────────────────────────────────────────────────────
+        if candidate.flags:
+            for flag in candidate.flags:
+                print(_wrap(f"[{flag.type.upper()}] {flag.detail}", indent="     "))
 
         # ── Explanation ──────────────────────────────────────────────────
         print()
