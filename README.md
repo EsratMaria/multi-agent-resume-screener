@@ -5,6 +5,20 @@ resumes (PDF or text), then routes each resume through a pipeline of specialised
 that extract, evaluate, and rank candidates — returning structured results via a web UI,
 REST API, or terminal report.
 
+## Demo
+
+The screenshot below shows the web UI output for a top-ranked candidate. Each card
+displays the candidate's overall score (out of 100), four weighted sub-scores
+(Skills 0–40, Experience 0–30, Seniority 0–20, Domain 0–10), and a colour-coded
+breakdown of matched skills, partial matches, missing skills, notable strengths, and
+any flags raised by the evaluator (e.g. `LANGUAGE_MISMATCH`, `OVERQUALIFIED_IN_AI`).
+
+![Resume Screener output — ranked candidate card showing scores, skill classification, and flags](data/img/image.png)
+
+### Video walkthrough
+
+<video src="data/img/resume-screener-demo.mov" controls width="800"></video>
+
 ## How to run locally
 
 ```bash

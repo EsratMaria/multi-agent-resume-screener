@@ -15,3 +15,7 @@ data/sample_resumes/Esrat_Maria_CV.pdf
 data/sample_resumes/Esrat_Maria_Resume.pdf
 data/sample_resumes/EsratMaria1PageResume.pdf
 data/sample_resumes/March_EM_CV.pdf
+data/sample_resumes/April_EsratMaria_CV.pdf
+
+# JD to keep out of version control
+data/job_descriptions/MAIA_JD.txt
