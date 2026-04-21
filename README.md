@@ -17,7 +17,7 @@ any flags raised by the evaluator (e.g. `LANGUAGE_MISMATCH`, `OVERQUALIFIED_IN_A
 
 ### Video walkthrough
 
-<video src="data/img/resume-screener-demo.mp4" controls width="800"></video>
+<video src="https://github.com/user-attachments/assets/7642524a-78cc-4bb1-ba96-1c048e2901e1" controls width="800"></video>
 
 ## How to run locally
 
