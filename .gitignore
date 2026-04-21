@@ -17,5 +17,8 @@ data/sample_resumes/EsratMaria1PageResume.pdf
 data/sample_resumes/March_EM_CV.pdf
 data/sample_resumes/April_EsratMaria_CV.pdf
 
+# Large video files
+*.mov
+
 # JD to keep out of version control
 data/job_descriptions/MAIA_JD.txt

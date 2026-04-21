@@ -56,6 +56,7 @@ demo.py            — CLI pipeline entry point (rich coloured report)
 data/
   sample_resumes/  — .pdf and .txt resumes (real people's PDFs are gitignored)
   job_descriptions/— .txt job descriptions
+  img/             — README assets (screenshot + demo.mp4; .mov files are gitignored)
 tests/
   test_imports.py
   test_ingestion.py
@@ -204,6 +205,9 @@ first. Single-column pages produce no empty middle bin and fall straight through
 - **Real people's resumes are gitignored.** Only `sample_cv.txt` (synthetic) and
   `Tina_Huang_Resume_i.pdf` (consented) are tracked. Add any new real resumes to
   `.gitignore` before committing.
+- `data/img/` holds README assets: `image.png` (screenshot of web UI output) and
+  `resume-screener-demo.mp4` (video walkthrough). `.mov` files are gitignored — only
+  the compressed `.mp4` is committed.
 
 ### Tests
 
